@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohammed Sameh Habib — Operations & Data Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --teal-50: #E1F5EE;
+    --teal-100: #9FE1CB;
+    --teal-400: #1D9E75;
+    --teal-600: #0F6E56;
+    --teal-800: #085041;
+    --purple-50: #EEEDFE;
+    --purple-400: #7F77DD;
+    --purple-600: #534AB7;
+    --purple-800: #3C3489;
+    --amber-50: #FAEEDA;
+    --amber-400: #EF9F27;
+    --amber-600: #BA7517;
+    --gray-50: #F8F7F4;
+    --gray-100: #F1EFE8;
+    --gray-200: #D3D1C7;
+    --gray-400: #888780;
+    --gray-600: #5F5E5A;
+    --gray-800: #2C2C2A;
+    --text-primary: #1a1a18;
+    --text-secondary: #5F5E5A;
+    --text-tertiary: #888780;
+    --border: #E8E6DF;
+    --border-md: #D3D1C7;
+    --bg: #FAFAF8;
+    --bg-card: #FFFFFF;
+    --bg-surface: #F4F3EF;
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --radius-xl: 20px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --text-primary: #F1EFE8;
+      --text-secondary: #B4B2A9;
+      --text-tertiary: #888780;
+      --border: #2C2C2A;
+      --border-md: #444441;
+      --bg: #141413;
+      --bg-card: #1E1E1C;
+      --bg-surface: #252523;
+    }
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    line-height: 1.6;
+    font-size: 16px;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(250,250,248,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 56px;
+  }
+  @media (prefers-color-scheme: dark) {
+    nav { background: rgba(20,20,19,0.85); }
+  }
+  .nav-brand {
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 15px;
+    color: var(--text-primary); text-decoration: none;
+  }
+  .nav-brand span { color: var(--teal-400); }
+  .nav-links { display: flex; gap: 4px; }
+  .nav-links a {
+    font-size: 13px; color: var(--text-secondary);
+    text-decoration: none; padding: 6px 12px; border-radius: var(--radius-sm);
+    transition: background 0.15s, color 0.15s;
+  }
+  .nav-links a:hover { background: var(--bg-surface); color: var(--text-primary); }
+  .nav-cta {
+    font-size: 13px; font-weight: 500;
+    background: var(--teal-600); color: #fff !important;
+    padding: 7px 16px; border-radius: var(--radius-sm);
+  }
+  .nav-cta:hover { background: var(--teal-800) !important; }
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+  }
+
+  /* LAYOUT */
+  .container { max-width: 860px; margin: 0 auto; padding: 0 2rem; }
+
+  /* HERO */
+  .hero {
+    padding: 5rem 0 4rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--teal-600); font-weight: 500; margin-bottom: 1.25rem;
+    background: var(--teal-50); padding: 4px 14px; border-radius: 99px;
+    border: 1px solid var(--teal-100);
+  }
+  @media (prefers-color-scheme: dark) {
+    .hero-eyebrow { background: rgba(31,110,86,0.15); color: #5DCAA5; border-color: rgba(93,202,165,0.25); }
+  }
+  .hero-name {
+    font-family: 'Syne', sans-serif; font-size: clamp(36px, 6vw, 58px);
+    font-weight: 800; line-height: 1.05; margin-bottom: 0.75rem;
+    letter-spacing: -0.02em;
+  }
+  .hero-name .accent { color: var(--teal-400); }
+  .hero-tagline {
+    font-size: clamp(16px, 2.5vw, 19px); color: var(--text-secondary);
+    max-width: 580px; line-height: 1.65; margin-bottom: 2rem;
+    font-weight: 300;
+  }
+  .hero-tagline strong { color: var(--text-primary); font-weight: 500; }
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 2rem; }
+  .meta-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 13px; color: var(--text-secondary);
+    background: var(--bg-surface); border: 1px solid var(--border);
+    padding: 6px 14px; border-radius: 99px;
+  }
+  .meta-pill i { font-size: 14px; }
+  .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 14px; font-weight: 500; padding: 10px 20px;
+    border-radius: var(--radius-md); text-decoration: none;
+    border: 1.5px solid var(--border-md); color: var(--text-primary);
+    background: var(--bg-card); cursor: pointer; transition: all 0.15s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn:hover { border-color: var(--teal-400); color: var(--teal-600); }
+  .btn-primary {
+    background: var(--teal-600); color: #fff; border-color: var(--teal-600);
+  }
+  .btn-primary:hover { background: var(--teal-800); border-color: var(--teal-800); color: #fff; }
+
+  /* STATS */
+  .stats-section { padding: 3rem 0; border-bottom: 1px solid var(--border); }
+  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  @media (max-width: 600px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+  .stat-card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); padding: 1.5rem; text-align: center;
+  }
+  .stat-num {
+    font-family: 'Syne', sans-serif; font-size: 32px; font-weight: 800;
+    color: var(--teal-400); line-height: 1;
+  }
+  .stat-label { font-size: 12px; color: var(--text-secondary); margin-top: 6px; }
+
+  /* SECTION HEADER */
+  .section { padding: 4rem 0; border-bottom: 1px solid var(--border); }
+  .section:last-child { border-bottom: none; }
+  .section-label {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--text-tertiary); margin-bottom: 2rem;
+  }
+  .section-label::after {
+    content: ''; flex: 1; height: 1px; background: var(--border);
+  }
+
+  /* COMPETENCIES */
+  .pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 600px) { .pillars { grid-template-columns: 1fr; } }
+  .pillar {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); padding: 1.5rem; overflow: hidden;
+  }
+  .pillar-ops { border-top: 3px solid var(--teal-400); }
+  .pillar-data { border-top: 3px solid var(--purple-400); }
+  .pillar-head {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700;
+    margin-bottom: 1.25rem;
+  }
+  .pillar-icon {
+    width: 36px; height: 36px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center; font-size: 18px;
+  }
+  .pillar-icon-ops { background: var(--teal-50); color: var(--teal-600); }
+  .pillar-icon-data { background: var(--purple-50); color: var(--purple-600); }
+  @media (prefers-color-scheme: dark) {
+    .pillar-icon-ops { background: rgba(31,110,86,0.2); color: #5DCAA5; }
+    .pillar-icon-data { background: rgba(83,74,183,0.2); color: #AFA9EC; }
+  }
+  .skill-item {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 14px; color: var(--text-secondary);
+    padding: 9px 0; border-bottom: 1px solid var(--border);
+  }
+  .skill-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .skill-item i { font-size: 15px; color: var(--text-tertiary); flex-shrink: 0; }
+
+  /* PROJECTS */
+  .projects-list { display: flex; flex-direction: column; gap: 16px; }
+  .proj {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); overflow: hidden;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .proj:hover { border-color: var(--border-md); }
+  .proj.open { border-color: var(--teal-400); box-shadow: 0 0 0 3px rgba(29,158,117,0.08); }
+  .proj-header {
+    padding: 1.5rem; cursor: pointer;
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
+  }
+  .proj-tags { display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
+  .tag {
+    font-size: 11px; font-weight: 500; padding: 3px 10px; border-radius: 99px;
+    letter-spacing: 0.03em;
+  }
+  .tag-ops { background: var(--teal-50); color: var(--teal-600); border: 1px solid var(--teal-100); }
+  .tag-data { background: var(--purple-50); color: var(--purple-600); border: 1px solid rgba(127,119,221,0.3); }
+  .tag-both { background: var(--amber-50); color: var(--amber-600); border: 1px solid rgba(239,159,39,0.3); }
+  @media (prefers-color-scheme: dark) {
+    .tag-ops { background: rgba(31,110,86,0.15); color: #5DCAA5; border-color: rgba(93,202,165,0.2); }
+    .tag-data { background: rgba(83,74,183,0.15); color: #AFA9EC; border-color: rgba(175,169,236,0.2); }
+    .tag-both { background: rgba(186,117,23,0.15); color: #FAC775; border-color: rgba(250,199,117,0.2); }
+  }
+  .proj-title { font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+  .proj-summary { font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
+  .proj-toggle {
+    font-size: 18px; color: var(--text-tertiary); flex-shrink: 0; margin-top: 2px;
+    transition: transform 0.25s;
+  }
+  .proj.open .proj-toggle { transform: rotate(180deg); color: var(--teal-400); }
+  .proj-body {
+    border-top: 1px solid var(--border); padding: 1.5rem;
+    display: none;
+  }
+  .proj.open .proj-body { display: block; }
+  .proj-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 1.25rem; }
+  @media (max-width: 480px) { .proj-metrics { grid-template-columns: repeat(2, 1fr); } }
+  .metric {
+    background: var(--bg-surface); border-radius: var(--radius-md);
+    padding: 14px; text-align: center;
+  }
+  .metric-val {
+    font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 700;
+    color: var(--teal-400);
+  }
+  .metric-lbl { font-size: 11px; color: var(--text-secondary); margin-top: 4px; }
+  .proj-desc { font-size: 14px; color: var(--text-secondary); line-height: 1.75; }
+
+  /* TOOLS */
+  .tools-cloud { display: flex; flex-wrap: wrap; gap: 10px; }
+  .tool {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 13px; color: var(--text-secondary);
+    background: var(--bg-card); border: 1px solid var(--border);
+    padding: 7px 14px; border-radius: 99px;
+    transition: border-color 0.15s, color 0.15s;
+  }
+  .tool:hover { border-color: var(--teal-400); color: var(--teal-600); }
+  .tool i { font-size: 15px; }
+
+  /* CERTS */
+  .certs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  @media (max-width: 600px) { .certs-grid { grid-template-columns: repeat(2, 1fr); } }
+  .cert {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); padding: 1.25rem;
+  }
+  .cert-icon { font-size: 24px; margin-bottom: 10px; }
+  .cert-name { font-size: 13px; font-weight: 500; color: var(--text-primary); margin-bottom: 3px; }
+  .cert-sub { font-size: 12px; color: var(--text-secondary); }
+
+  /* EXPERIENCE TIMELINE */
+  .timeline { position: relative; padding-left: 24px; }
+  .timeline::before {
+    content: ''; position: absolute; left: 5px; top: 6px; bottom: 6px;
+    width: 1px; background: var(--border);
+  }
+  .tl-item { position: relative; margin-bottom: 2rem; }
+  .tl-item:last-child { margin-bottom: 0; }
+  .tl-dot {
+    position: absolute; left: -22px; top: 5px;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--teal-400); border: 2px solid var(--bg);
+  }
+  .tl-role { font-size: 15px; font-weight: 500; color: var(--text-primary); }
+  .tl-org { font-size: 13px; color: var(--teal-600); font-weight: 500; margin: 2px 0; }
+  .tl-date { font-size: 12px; color: var(--text-tertiary); margin-bottom: 6px; }
+  .tl-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.65; }
+
+  /* CONTACT */
+  .contact-card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: var(--radius-xl); padding: 2.5rem;
+    display: flex; gap: 2rem; align-items: center;
+    justify-content: space-between; flex-wrap: wrap;
+  }
+  .contact-left { flex: 1; min-width: 200px; }
+  .contact-name { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800; margin-bottom: 0.75rem; }
+  .contact-detail {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 13px; color: var(--text-secondary); margin-bottom: 6px;
+  }
+  .contact-detail i { font-size: 15px; color: var(--text-tertiary); }
+  .contact-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  /* FOOTER */
+  footer {
+    padding: 2rem 0; text-align: center;
+    font-size: 12px; color: var(--text-tertiary);
+    border-top: 1px solid var(--border);
+  }
+
+  /* SCROLL ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up { animation: fadeUp 0.55s ease both; }
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.2s; }
+  .delay-3 { animation-delay: 0.3s; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="#top"><span>MSH</span> · Portfolio</a>
+  <div class="nav-links">
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact" class="nav-cta">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="container">
+    <div class="hero-eyebrow fade-up">
+      <i class="ti ti-briefcase"></i> Operations &amp; Data Analysis Portfolio
+    </div>
+    <h1 class="hero-name fade-up delay-1">
+      Mohammed<br><span class="accent">Sameh Habib</span>
+    </h1>
+    <p class="hero-tagline fade-up delay-2">
+      Operations leader who speaks data — <strong>11+ years turning CX metrics into scalable systems across MENA.</strong> I don't just find the insight, I operationalize it.
+    </p>
+    <div class="hero-meta fade-up delay-2">
+      <span class="meta-pill"><i class="ti ti-map-pin"></i> Cairo, Egypt</span>
+      <span class="meta-pill"><i class="ti ti-building"></i> Partner Experience Lead · Tabby</span>
+      <span class="meta-pill"><i class="ti ti-certificate"></i> PMP · Lean Six Sigma GB</span>
+      <span class="meta-pill"><i class="ti ti-globe"></i> KSA · UAE · Egypt</span>
+    </div>
+    <div class="hero-actions fade-up delay-3">
+      <a class="btn btn-primary" href="https://linkedin.com/in/mohammedsamehhabib/" target="_blank">
+        <i class="ti ti-brand-linkedin"></i> LinkedIn Profile
+      </a>
+      <a class="btn" href="mailto:mohammedsameh.habib@gmail.com">
+        <i class="ti ti-mail"></i> Send Email
+      </a>
+      <a class="btn" href="tel:+201000074289">
+        <i class="ti ti-phone"></i> +20 100 007 4289
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats-section">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-num">11+</div>
+        <div class="stat-label">Years of experience</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">5+</div>
+        <div class="stat-label">Countries served</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Professional certifications</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">10+</div>
+        <div class="stat-label">Tools &amp; platforms</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section" id="skills">
+  <div class="container">
+    <div class="section-label">Core Competencies</div>
+    <div class="pillars">
+      <div class="pillar pillar-ops">
+        <div class="pillar-head">
+          <div class="pillar-icon pillar-icon-ops"><i class="ti ti-settings"></i></div>
+          Operations &amp; CX
+        </div>
+        <div class="skill-item"><i class="ti ti-headset"></i> BPO &amp; Contact Center Management</div>
+        <div class="skill-item"><i class="ti ti-clock"></i> SLA Design &amp; Monitoring</div>
+        <div class="skill-item"><i class="ti ti-users"></i> Capacity Planning &amp; Workforce Ops</div>
+        <div class="skill-item"><i class="ti ti-eye"></i> Proactive Monitoring Unit Design</div>
+        <div class="skill-item"><i class="ti ti-certificate"></i> Lean Six Sigma Green Belt</div>
+        <div class="skill-item"><i class="ti ti-target"></i> OKRs · BPMN · SOP Design</div>
+        <div class="skill-item"><i class="ti ti-git-branch"></i> Escalation &amp; Routing Frameworks</div>
+      </div>
+      <div class="pillar pillar-data">
+        <div class="pillar-head">
+          <div class="pillar-icon pillar-icon-data"><i class="ti ti-chart-bar"></i></div>
+          Data &amp; Analytics
+        </div>
+        <div class="skill-item"><i class="ti ti-database"></i> SQL — joins, window functions, aggregations</div>
+        <div class="skill-item"><i class="ti ti-brand-python"></i> Python — data analysis &amp; scripting</div>
+        <div class="skill-item"><i class="ti ti-chart-pie"></i> Power BI · Tableau · Looker Studio</div>
+        <div class="skill-item"><i class="ti ti-table"></i> Advanced Excel &amp; Google Sheets</div>
+        <div class="skill-item"><i class="ti ti-code"></i> Google Apps Script automation</div>
+        <div class="skill-item"><i class="ti ti-report-analytics"></i> KPI dashboards &amp; reporting</div>
+        <div class="skill-item"><i class="ti ti-refresh"></i> Power Query &amp; Pivot Tables</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="section" id="projects">
+  <div class="container">
+    <div class="section-label">Featured Projects</div>
+    <div class="projects-list">
+
+      <div class="proj" id="p1">
+        <div class="proj-header" onclick="toggleProj('p1')">
+          <div>
+            <div class="proj-tags">
+              <span class="tag tag-ops">Operations</span>
+              <span class="tag tag-data">Data</span>
+            </div>
+            <div class="proj-title">Proactive Monitoring Unit — Tabby</div>
+            <div class="proj-summary">Built from scratch a 24/7 partner experience monitoring unit across KSA &amp; UAE, shifting the team from reactive firefighting to proactive issue resolution.</div>
+          </div>
+          <i class="ti ti-chevron-down proj-toggle"></i>
+        </div>
+        <div class="proj-body">
+          <div class="proj-metrics">
+            <div class="metric"><div class="metric-val">0→1</div><div class="metric-lbl">Built from scratch</div></div>
+            <div class="metric"><div class="metric-val">KSA+UAE</div><div class="metric-lbl">Regions covered</div></div>
+            <div class="metric"><div class="metric-val">Omni</div><div class="metric-lbl">Channel SLA coverage</div></div>
+          </div>
+          <p class="proj-desc">Designed the SOPs, monitoring dashboards, and escalation logic. Defined SLA thresholds per channel (email, phone, chat). Trained the unit and tracked KPIs weekly using Google Sheets and Looker Studio to surface early breach signals before they became partner complaints. This project combined operational design with data tooling to create a system that prevents issues rather than just responding to them.</p>
+        </div>
+      </div>
+
+      <div class="proj" id="p2">
+        <div class="proj-header" onclick="toggleProj('p2')">
+          <div>
+            <div class="proj-tags">
+              <span class="tag tag-data">Data Analysis</span>
+            </div>
+            <div class="proj-title">Agent Quality &amp; Performance Tracker</div>
+            <div class="proj-summary">Built an automated weekly reporting model in Excel/Google Sheets tracking ticket volumes, quality scores, pass/fail rates, and revised tickets per agent.</div>
+          </div>
+          <i class="ti ti-chevron-down proj-toggle"></i>
+        </div>
+        <div class="proj-body">
+          <div class="proj-metrics">
+            <div class="metric"><div class="metric-val">SUMIF</div><div class="metric-lbl">Aggregation logic</div></div>
+            <div class="metric"><div class="metric-val">Weekly</div><div class="metric-lbl">Reporting cadence</div></div>
+            <div class="metric"><div class="metric-val">Multi-agent</div><div class="metric-lbl">Scale</div></div>
+          </div>
+          <p class="proj-desc">Used COUNTIFS, SUMIF, and SUMIFS formulas with merged-cell handling to accurately aggregate quality and volume metrics. Solved a common BPO reporting problem where merged week-number columns caused formula misses — implemented the Go To Blanks unmerge-and-fill technique to ensure data integrity across all agents. The tracker became the primary performance management tool used in weekly coaching sessions.</p>
+        </div>
+      </div>
+
+      <div class="proj" id="p3">
+        <div class="proj-header" onclick="toggleProj('p3')">
+          <div>
+            <div class="proj-tags">
+              <span class="tag tag-ops">Operations</span>
+            </div>
+            <div class="proj-title">BPO Ramp-Up &amp; Capacity Planning</div>
+            <div class="proj-summary">Led multiple contact center ramp-ups across Majorel, Talabat, and Elmenus — scaling teams while maintaining quality gates and SLA compliance.</div>
+          </div>
+          <i class="ti ti-chevron-down proj-toggle"></i>
+        </div>
+        <div class="proj-body">
+          <div class="proj-metrics">
+            <div class="metric"><div class="metric-val">3+</div><div class="metric-lbl">BPO environments</div></div>
+            <div class="metric"><div class="metric-val">MENA</div><div class="metric-lbl">Region focus</div></div>
+            <div class="metric"><div class="metric-val">SLA</div><div class="metric-lbl">Compliance tracked</div></div>
+          </div>
+          <p class="proj-desc">Applied Lean Six Sigma tools to map and eliminate process waste during onboarding. Built capacity models to forecast headcount needs aligned to volume curves. Designed training pipelines, quality frameworks, and performance review cycles that scaled without degrading CSAT. Managed cross-functional coordination between operations, training, WFM, and client stakeholders across multiple simultaneous ramp-up phases.</p>
+        </div>
+      </div>
+
+      <div class="proj" id="p4">
+        <div class="proj-header" onclick="toggleProj('p4')">
+          <div>
+            <div class="proj-tags">
+              <span class="tag tag-data">Data Analysis</span>
+              <span class="tag tag-ops">Operations</span>
+            </div>
+            <div class="proj-title">Operational KPI Dashboard — Power BI</div>
+            <div class="proj-summary">Designed and built end-to-end Power BI dashboards for CX operations leadership — turning raw ticket and call data into decision-ready insights.</div>
+          </div>
+          <i class="ti ti-chevron-down proj-toggle"></i>
+        </div>
+        <div class="proj-body">
+          <div class="proj-metrics">
+            <div class="metric"><div class="metric-val">Power BI</div><div class="metric-lbl">Primary tool</div></div>
+            <div class="metric"><div class="metric-val">Real-time</div><div class="metric-lbl">Data refresh</div></div>
+            <div class="metric"><div class="metric-val">C-Level</div><div class="metric-lbl">Stakeholder audience</div></div>
+          </div>
+          <p class="proj-desc">Connected Zendesk and Salesforce data sources via SQL queries into Power BI. Built DAX measures for CSAT, AHT, FCR, SLA breach rates, and agent utilization. Created drill-through pages enabling ops managers to move from summary view to individual agent and queue performance in two clicks. Dashboard became the single source of truth for weekly leadership reviews, replacing 5 separate manual Excel reports.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section class="section" id="tools">
+  <div class="container">
+    <div class="section-label">Tools &amp; Platforms</div>
+    <div class="tools-cloud">
+      <span class="tool"><i class="ti ti-brand-python"></i> Python</span>
+      <span class="tool"><i class="ti ti-database"></i> SQL</span>
+      <span class="tool"><i class="ti ti-chart-pie"></i> Power BI</span>
+      <span class="tool"><i class="ti ti-chart-bar"></i> Tableau</span>
+      <span class="tool"><i class="ti ti-report"></i> Looker Studio</span>
+      <span class="tool"><i class="ti ti-table"></i> Advanced Excel</span>
+      <span class="tool"><i class="ti ti-brand-google"></i> Google Sheets</span>
+      <span class="tool"><i class="ti ti-code"></i> Apps Script</span>
+      <span class="tool"><i class="ti ti-headset"></i> Zendesk</span>
+      <span class="tool"><i class="ti ti-cloud"></i> Salesforce</span>
+      <span class="tool"><i class="ti ti-phone"></i> Genesys</span>
+      <span class="tool"><i class="ti ti-brand-trello"></i> Jira</span>
+      <span class="tool"><i class="ti ti-topology-star"></i> Pipedrive</span>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="section" id="experience">
+  <div class="container">
+    <div class="section-label">Work Experience</div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-role">Partner Experience Lead</div>
+        <div class="tl-org">Tabby</div>
+        <div class="tl-date">May 2024 – Present · KSA &amp; UAE</div>
+        <div class="tl-desc">Managing a large partner base across KSA &amp; UAE with omnichannel SLAs. Launched and operate a proactive monitoring unit. Oversee partner escalation frameworks, SLA reporting, and performance analytics.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-role">Call Center Project Manager</div>
+        <div class="tl-org">UTO Services (BPO) — Client: Shory</div>
+        <div class="tl-date">Concurrent role · UAE</div>
+        <div class="tl-desc">Managing contact center operations for insurance client Shory in the UAE. Overseeing agent performance, quality, SLA adherence, and client reporting in a BPO environment.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-role">Operations Manager</div>
+        <div class="tl-org">Majorel</div>
+        <div class="tl-date">Previous role</div>
+        <div class="tl-desc">Led BPO operations at scale. Managed workforce planning, quality assurance, and multi-client SLA delivery. Drove process improvement initiatives using Lean Six Sigma methodologies.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-role">Operations &amp; CX Lead Roles</div>
+        <div class="tl-org">Talabat · Elmenus · Nagwa · and others</div>
+        <div class="tl-date">2013 – 2023 · MENA</div>
+        <div class="tl-desc">11+ years of progressive operations and customer experience leadership across e-commerce, food delivery, edtech, and financial services in Egypt, KSA, and UAE markets.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section class="section" id="certs">
+  <div class="container">
+    <div class="section-label">Certifications &amp; Education</div>
+    <div class="certs-grid">
+      <div class="cert">
+        <div class="cert-icon"><i class="ti ti-certificate" style="color: var(--teal-600); font-size: 26px;"></i></div>
+        <div class="cert-name">PMP</div>
+        <div class="cert-sub">Project Management Professional</div>
+      </div>
+      <div class="cert">
+        <div class="cert-icon"><i class="ti ti-award" style="color: var(--purple-600); font-size: 26px;"></i></div>
+        <div class="cert-name">Lean Six Sigma</div>
+        <div class="cert-sub">Green Belt certified</div>
+      </div>
+      <div class="cert">
+        <div class="cert-icon"><i class="ti ti-chart-dots" style="color: var(--amber-600); font-size: 26px;"></i></div>
+        <div class="cert-name">Data Analysis</div>
+        <div class="cert-sub">Professional certification</div>
+      </div>
+      <div class="cert">
+        <div class="cert-icon"><i class="ti ti-school" style="color: #2B6CB0; font-size: 26px;"></i></div>
+        <div class="cert-name">Bachelor of Law</div>
+        <div class="cert-sub">Ain Shams University, 2017</div>
+      </div>
+      <div class="cert">
+        <div class="cert-icon"><i class="ti ti-globe" style="color: var(--teal-400); font-size: 26px;"></i></div>
+        <div class="cert-name">MENA Specialist</div>
+        <div class="cert-sub">KSA · UAE · Egypt markets</div>
+      </div>
+      <div class="cert">
+        <div class="cert-icon"><i class="ti ti-language" style="color: var(--gray-600); font-size: 26px;"></i></div>
+        <div class="cert-name">Languages</div>
+        <div class="cert-sub">Arabic (native) · English (professional)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+  <div class="container">
+    <div class="section-label">Get In Touch</div>
+    <div class="contact-card">
+      <div class="contact-left">
+        <div class="contact-name">Mohammed Sameh Habib</div>
+        <div class="contact-detail"><i class="ti ti-mail"></i> mohammedsameh.habib@gmail.com</div>
+        <div class="contact-detail"><i class="ti ti-phone"></i> +20 100 007 4289</div>
+        <div class="contact-detail"><i class="ti ti-map-pin"></i> Cairo, Egypt — Open to remote &amp; relocation</div>
+        <div class="contact-detail"><i class="ti ti-brand-linkedin"></i> linkedin.com/in/mohammedsamehhabib/</div>
+      </div>
+      <div class="contact-btns">
+        <a class="btn btn-primary" href="https://linkedin.com/in/mohammedsamehhabib/" target="_blank">
+          <i class="ti ti-brand-linkedin"></i> Connect on LinkedIn
+        </a>
+        <a class="btn" href="mailto:mohammedsameh.habib@gmail.com">
+          <i class="ti ti-mail"></i> Send Email
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <p>© 2026 Mohammed Sameh Habib · Operations &amp; Data Portfolio · Cairo, Egypt</p>
+  </div>
+</footer>
+
+<script>
+  function toggleProj(id) {
+    const el = document.getElementById(id);
+    const wasOpen = el.classList.contains('open');
+    document.querySelectorAll('.proj').forEach(p => p.classList.remove('open'));
+    if (!wasOpen) el.classList.add('open');
+  }
+
+  // Scroll-reveal for sections
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.section, .stats-section').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
